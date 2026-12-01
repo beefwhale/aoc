@@ -4,6 +4,10 @@
 #include <fstream>
 #include <string>
 
+int top3inlist(std::vector<std::pair<int,int>>& count_list){
+    int res = count_list[0].first*count_list[1].first*count_list[2].first;
+    return res;
+}
 int main(){
     std::vector<int> number_list;
     // read input file
@@ -33,11 +37,18 @@ int main(){
            ++count;
        }
    }
+   // multiply top 3 
    sort(count_list.begin(),count_list.end(), [](const auto& a, const auto& b){
            return a.second > b.second;
     });
-   // multiply the top 3 values
-   int res = count_list[0].first*count_list[1].first*count_list[2].first;
-   std::cout << "result:" << res << std::endl;
-   return res;
+   std::cout << "part 1 result:" << top3inlist(count_list) << std::endl;
+   // multiply bottom 3
+   sort(count_list.begin(),count_list.end(),[](const auto& a, const auto& b){
+           return a.second < b.second;
+    });
+   std::cout << "part 2 result:" << top3inlist(count_list) << std::endl;
+
+   return 0;
 }
+
+
