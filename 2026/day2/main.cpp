@@ -2,6 +2,7 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <unordered_map>
 
 int main(){
     // given a repeated recurring string of roygbv and a string of the next colour it wants to travel to 
@@ -41,5 +42,32 @@ int main(){
     }
     std::cout << "distance: " << travel << std::endl;
 
+    // part 2: find greatest distance we can rearrange the program with
+    // we just have to sort the program based on their alphabet then jump between both end to find the greatest distance
+    // count the no. of appearances of a single letter
+    std::unordered_map<char,int> count;
+    for(char p : line){
+        count[p] += 1;
+    }
+    // rearrange each letter group jumping from the max to the next furthest letter
+    int i = 0, j = 0, prev = 0;
+    int max_travel = 0;
+    while(j < n){
+        int freq = count[pattern[i]];
+
+        if(freq > 0){
+            // forward circular distance to this letter
+            int dist = (i-prev+n)%n;
+            if(dist == 0) dist = n;
+
+            // first visit + subsequent
+            max_travel += dist + ((freq-1) * n);
+            prev = i;
+        }
+        std::cout << "next alphabet:" << pattern[i] << std::endl;
+        i = (i-1+n) % n;
+        ++j;
+    }
+    std::cout << "max distance: " << max_travel << std::endl;
     return 0;
 }
