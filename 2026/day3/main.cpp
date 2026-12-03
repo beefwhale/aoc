@@ -47,12 +47,32 @@ int main(){
             // b c d check 
             //cout << "checking: " << i << endl;
             if(trees.count({y,x+i}) > 0 && trees.count({y+i,x}) > 0 && trees.count({y+i,x+i}) > 0){
-                vector<int> square = {x,y,x+i,y+i};
+                vector<int> square = {y,x,y+i,x+i};
                 squares.insert(square);
-                 cout << "square at coordinate y x to yi xi: " << y << " " << x  << " " << y+i << " " << x+i  << endl;
+                // cout << "square at coordinate y x to yi xi: " << y << " " << x  << " " << y+i << " " << x+i  << endl;
             }
         }
     }
     cout << "squares: " << squares.size() << endl;
+    // part 2: also catch rotated squares
+    // 1: find corner a and corner b
+    // 2: calculate the corner c and d that of a rotated square at their dy and dx difference
+    // 3: divide final cost by 4 since each edge is performed 4 times since each tree traverses over each tree and i dont check for repeats lul
+    int rotated_squares = 0; 
+    for (const auto& [a,value] : trees){
+        int ay = a[0], ax = a[1];
+        for(const auto& [b,value] : trees){
+            int by = b[0], bx = b[1];
+            if(a == b) continue;
+            // find corner c and corner d with c = +dx,-dy and d likewise
+            int Dy = by-ay, Dx = bx-ax;
+            if(trees.count({ay+Dx,ax-Dy}) > 0 && trees.count({by+Dx,bx-Dy}) > 0){
+                ++rotated_squares;
+                // cout << "rotated square at coordinate ay ax to dy dx: " << ay << " " << ax  << " " << by+Dx << " " << bx-Dy << endl;
+            }
+        }   
+    }
+
+    cout << "all squares: " << rotated_squares/4 << endl;
     return 0;
 }
