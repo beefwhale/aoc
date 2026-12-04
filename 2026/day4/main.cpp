@@ -30,16 +30,13 @@ int getsubstr(string barcode){
                 continue;
             }
             // match curr subseq to the new assumed start of the barcode
-            //cout << "substr : " << substr << endl;
             int j = i % substr.size(); // window ctr
             // clash, expand window of subsequence
-            //cout << "matching chars: " << substr[j] << j << " " << barcode[i] << i << endl;
             if(barcode[i] != '?' && substr[j] != '?' && barcode[i] != substr[j]){
                 // replace the substr with a fresh one every time
                 substr = "";
                 ++window;
                 i=0;
-                // cout << " clash!" << endl;
                 continue;
             }
             else if(substr[j] == '?'){
@@ -49,7 +46,7 @@ int getsubstr(string barcode){
         }
         window = substr.size();
     }
-    // cout << "window for " << barcode << " : " << window << endl;
+    cout << "window for " << barcode << " : " << window << endl;
     return window;
 }
 int main(){
