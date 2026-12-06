@@ -100,33 +100,33 @@ int main(){
     int depth = 0;
     queue<Node>q;
     q.push(root);
+
+    vector<bool> visited(10000,false);
+    visited[0] = true;
+
     while(!q.empty()){
         int levelSize = q.size();
         for(int i=0; i<levelSize; ++i){
             Node curr = q.front();
             q.pop();
-            if (depth < 3){
-                // add numbers
-                for (int n : numbers){
-                    Node node(NodeType::NUM, curr.num, n);
-                    curr.children.push_back(node);
-                }
-                // add operators
-                for (string op : operations){
-                    Node node(NodeType::OP, curr.num, curr.num, op);
-                    curr.children.push_back(node);
-                }
-                // traverse children
-                for (Node c : curr.children){
-                    result.insert(c.num);
-                    q.push(c);
-                }
+            // add numbers
+            for (int n : numbers){
+                Node node(NodeType::NUM, curr.num, n);
+                curr.children.push_back(node);
             }
-            else{
-                result.insert(curr.num);
+            // add operators
+            for (string op : operations){
+                Node node(NodeType::OP, curr.num, curr.num, op);
+                curr.children.push_back(node);
+            }
+            // traverse children
+            for (Node c : curr.children){
+                if(c.num < 0 || c.num > 9999 || visited[c.num]) continue;
+                visited[c.num] = true;
+                result.insert(c.num);
+                q.push(c);
             }
         }
-        ++depth;
     }
 
     // find total
